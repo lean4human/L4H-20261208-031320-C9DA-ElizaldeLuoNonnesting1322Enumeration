@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each label $1$ through $n$ occurs exactly twice.",
+      "id": "doubled-multiset",
+      "lean_fragment": "(List.range' 1 n).flatMap fun label => [label, label]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A word is nonnesting if no subsequence has the form $a,b,b,a$ with $a\\ne b$, equivalently if it avoids $1221$ and $2112$.",
+      "id": "nonnesting",
+      "lean_fragment": "outer ≠ inner ∧ [outer, inner, inner, outer].Sublist word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $1322$ occurrence is a subsequence of the form $a,c,b,b$ with $a<b<c$.",
+      "id": "singleton-1322",
+      "lean_fragment": "a < b ∧ b < c ∧ [a, c, b, b].Sublist word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$c_n(\\{1322\\})=\\frac{1}{n}\\sum_{k=0}^{n-1}\\binom{3n}{k}\\binom{2n-k-2}{n-1}.$$",
+      "id": "count",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →\n    n * (elizaldeLuo1322Avoiders n).ncard =\n      ∑ k ∈ Finset.range n, (3 * n).choose k * (2 * n - k - 2).choose (n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7d524a577572f7d66d7185a8788f877746ca706e",
+  "reading": {
+    "en": {
+      "contribution": "The statement determines each positive-size count and identifies the sequence with connected noncrossing graphs on one more vertex.",
+      "credit": "Sergi Elizalde and Amya Luo posed the conjecture in Table 4. A007297 records the graph enumeration. TrureTuring PR 11639 supplies the later proof.",
+      "motivation": "The authors ask for the exact count of doubled nonnesting words with the additional classical pattern 1322 excluded.",
+      "statement": "Let $c_n(\\{1322\\})$ count the nonnesting permutations of the doubled multiset $\\{1,1,2,2,\\ldots,n,n\\}$ that avoid $1322$. Prove that for every positive integer $n$,\n\n$$c_n(\\{1322\\})=\\frac{1}{n}\\sum_{k=0}^{n-1}\\binom{3n}{k}\\binom{2n-k-2}{n-1}.$$",
+      "title": "Elizalde–Luo’s Table 4 conjecture on nonnesting permutations avoiding 1322"
+    },
+    "zh": {
+      "contribution": "该公式给出每个正整数规模的计数，并与顶点数多一的连通非交叉图枚举对应。",
+      "credit": "猜想由 Sergi Elizalde 和 Amya Luo 提出。OEIS A007297 记录图的计数。后续证明来自 TrureTuring PR 11639。",
+      "motivation": "论文表 4 第 1 行要求精确计数每个正整数规模下规避 1322 的非嵌套多重集排列。",
+      "statement": "设 $c_n(\\{1322\\})$ 为多重集 $\\{1,1,2,2,\\ldots,n,n\\}$ 的规避 $1322$ 的非嵌套排列数。证明对每个正整数 $n$，\n\n$$c_n(\\{1322\\})=\\frac{1}{n}\\sum_{k=0}^{n-1}\\binom{3n}{k}\\binom{2n-k-2}{n-1}.$$",
+      "title": "Elizalde–Luo 表 4 中规避 1322 的非嵌套排列计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-031320-C9DA-ElizaldeLuoNonnesting1322Enumeration",
+  "review_scope": {
+    "boundary_cases": "The size-one case is [1,1] with summand choose(3,0) choose(0,0)=1. The empty word contributes 1 to the ordinary series at degree zero.",
+    "correspondence": {
+      "conclusion": "The number of these words equals the given binomial sum divided by n.",
+      "correspondence": "The Lean statement uses natural cardinalities and multiplies both sides by positive n. Every binomial argument agrees with the ordinary integral argument.",
+      "definitions": "The finite object class consists of lists permuting two copies of 1 through n and avoiding 1221, 2112 and 1322 as classical subsequences.",
+      "hypotheses": "The binomial formula ranges over every positive integer n and every summation index 0 ≤ k < n.",
+      "reviewer": "site-review-lppA4rA4vvfQlnQfZUc76bWkQVxQRZU4s33tHQlCCAY",
+      "scope": "The frozen target covers the complete singleton row {1322} with A007297. Section 4 Problem 1 asks separately for c_n(123).",
+      "source_statement": "arXiv:2412.00336v6 §4 Table 4 first row, HTML anchor S4.T4.2.2, using the definitions in §1."
+    },
+    "dependencies": "Frozen Mathlib dependencies use the recorded Lean 4.35.0 environment. Publication records the later upstream proof as prior credit.",
+    "domains": "Positive integer sizes, doubled finite words on labels 1 through n and strictly increasing subsequence positions.",
+    "nonvacuity": "For each n the sorted doubled word avoids all three patterns. Finiteness follows from permuting a fixed finite list.",
+    "preparer": "site-publication-7d524a577572f7d66d7185a8788f877746ca706e",
+    "reviewer": "site-review-lppA4rA4vvfQlnQfZUc76bWkQVxQRZU4s33tHQlCCAY",
+    "source_sha256": "a22c00a0a7e514b950311454f3f48c740f8e4aad03d31117db15fb1750ee3169",
+    "target_digest": "27ae1db10429a8cb16fc50cdc567efa190e5535b65209da14ce9490bead481e8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sergi Elizalde",
+      "Amya Luo"
+    ],
+    "locator": "arXiv:2412.00336v6, §4, Table 4, first row (Λ = {1322}), HTML anchor S4.T4.2.2. The doubled multiset, pattern containment, nonnesting and cₙ(Λ) are defined in §1.",
+    "path": "README.md",
+    "prior_credit": "Sergi Elizalde and Amya Luo posed the enumeration conjecture in the 2024 preprint and report checking it through n = 8. OEIS A007297 records the existing enumeration of connected noncrossing graphs, with n + 1 vertices for the conjectured size-n count. The TrureTuring contributors supplied a proof for every positive n in PR #11639 (AlyciaBHZ, merged 2026-09-30). The cited theorem is NonnestingOneThreeTwoTwo.result at the fixed revision 16ce4fe3b8422b0542e46736327f4bcae9168545.",
+    "revision": "7d524a577572f7d66d7185a8788f877746ca706e",
+    "sha256": "a22c00a0a7e514b950311454f3f48c740f8e4aad03d31117db15fb1750ee3169"
+  },
+  "source_digest": "a22c00a0a7e514b950311454f3f48c740f8e4aad03d31117db15fb1750ee3169",
+  "sources": {
+    "README.md": {
+      "sha256": "a22c00a0a7e514b950311454f3f48c740f8e4aad03d31117db15fb1750ee3169"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.List.Perm.Basic\nimport Mathlib.Data.List.Range\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Set.Card\n\nopen scoped BigOperators\n\n/-- Each label from 1 through n appears twice. -/\ndef elizaldeLuoDoubledMultiset (n : ℕ) : List ℕ :=\n  (List.range' 1 n).flatMap fun label => [label, label]\n\n/-- An occurrence of either 1221 or 2112. The two labels are distinct. -/\ndef elizaldeLuoHasNesting (word : List ℕ) : Prop :=\n  ∃ outer inner : ℕ, outer ≠ inner ∧ [outer, inner, inner, outer].Sublist word\n\n/-- An occurrence of 1322 is a subsequence with values a, c, b, b for a < b < c. -/\ndef elizaldeLuoHas1322 (word : List ℕ) : Prop :=\n  ∃ a b c : ℕ, a < b ∧ b < c ∧ [a, c, b, b].Sublist word\n\ndef elizaldeLuo1322Avoiders (n : ℕ) : Set (List ℕ) :=\n  {word | word.Perm (elizaldeLuoDoubledMultiset n) ∧\n    ¬ elizaldeLuoHasNesting word ∧ ¬ elizaldeLuoHas1322 word}\n\n/-- Elizalde–Luo, arXiv:2412.00336v6, Section 4, Table 4, first row.\nThe equality is multiplied by n, which is positive. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    n * (elizaldeLuo1322Avoiders n).ncard =\n      ∑ k ∈ Finset.range n, (3 * n).choose k * (2 * n - k - 2).choose (n - 1)\n",
+    "state": "preparing",
+    "target_digest": "27ae1db10429a8cb16fc50cdc567efa190e5535b65209da14ce9490bead481e8"
+  },
+  "target_id": "proposition"
+}
