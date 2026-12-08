@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=1 the unique multiset word is [1,1]. At n=0 the underlying list is empty.",
+      "clause": "doubled-multiset",
+      "conclusion": "The set counts distinct lists representing multiset permutations, without counting distinct reorderings of equal copies.",
+      "definitions": "List.range' 1 n supplies 1 through n. Flat-mapping two copies and using List.Perm gives precisely the paper’s multiset permutations.",
+      "dependencies": "List.range', List.flatMap and List.Perm encode the multiset definition from §1.",
+      "hypotheses": "Every admissible list has length 2n and each label occurs twice, with no labels outside the range.",
+      "nonvacuity": "The sorted doubled list [1,1,2,2,…,n,n] belongs to the avoider set for all n.",
+      "quantifiers": "For every size n the labels range over precisely the n positive integers starting at 1.",
+      "scope_and_credit": "The doubled multiset convention is the one used by Elizalde and Luo in §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A word on at most one label cannot contain a nesting with two distinct label values.",
+      "clause": "nonnesting",
+      "conclusion": "Excluding all such subsequences is equivalent to the nonnesting matching condition in §1.",
+      "definitions": "List.Sublist chooses four increasing positions. The two orders of the distinct labels give 1221 and 2112.",
+      "dependencies": "List.Sublist supplies classical subsequence containment without any adjacency constraint.",
+      "hypotheses": "Each label occurs twice, so the two pairs of selected positions are exactly the endpoints of two arcs.",
+      "nonvacuity": "Sorted adjacent double copies admit no subsequence with another label between identical outer copies.",
+      "quantifiers": "For each word the target forbids every ordered pair of distinct values in the nesting configuration.",
+      "scope_and_credit": "Section 1 defines the base class by excluding 1221 and 2112 for every Table 4 row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 and n=2 there are too few distinct labels for a 1322 occurrence.",
+      "clause": "singleton-1322",
+      "conclusion": "Negating elizaldeLuoHas1322 adds exactly the avoidance condition of Table 4’s first row.",
+      "definitions": "The same b occurs at the two later positions and the other two letters have the relative ranks 1 and 3.",
+      "dependencies": "Section 1 defines relative-order pattern containment, including equalities, for ordinary subsequences.",
+      "hypotheses": "The underlying word is a nonnesting permutation of the doubled multiset on labels 1 through n.",
+      "nonvacuity": "At n=3 the nonnesting word [1,3,1,2,3,2] contains 1322 at positions 1,2,4,6.",
+      "quantifiers": "Each choice of three ordered labels and four increasing positions is tested for the singleton pattern.",
+      "scope_and_credit": "Table 4 gives the singleton {1322} in its first row. The pair {1233,1322} occurs in a separate row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 only k=0 contributes and the count is 1. The empty word yields c_0=1, with the binomial expression used from n=1.",
+      "clause": "count",
+      "conclusion": "Multiplying the source equality by positive n yields precisely the target equality. Dividing by n recovers its exact rational form.",
+      "definitions": "Set.ncard counts a finite set of lists. Finset.range n indexes the sum and Nat.choose is the binomial coefficient.",
+      "dependencies": "The target uses Mathlib finite-set, list and binomial definitions. The later TrureTuring proof is a separate dependency of the solution.",
+      "hypotheses": "Since n is positive and k is at most n−1, 2n−k−2 is at least n−1, so natural subtraction gives the usual upper index.",
+      "nonvacuity": "The count is a finite cardinality and the sorted doubled word supplies an element at every size.",
+      "quantifiers": "The target covers all natural n with 1 ≤ n and sums over every k with 0 ≤ k ≤ n−1.",
+      "scope_and_credit": "Elizalde and Luo conjectured the formula in 2024. A007297 is the connected noncrossing graph sequence and TrureTuring PR 11639 gives the later proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d23dbc1308720d40ec27637e7776159f2f512a79edea50e3f24c5294e2821bf",
+  "repository": "lean4human/L4H-20261208-031320-C9DA-ElizaldeLuoNonnesting1322Enumeration",
+  "reviewer_operation": "site-review-lppA4rA4vvfQlnQfZUc76bWkQVxQRZU4s33tHQlCCAY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete first row of Table 4 and the definitions in §1 against both frozen language versions and the repository Target.lean at the publication commit. The target counts the same finite set of doubled words for each positive n. The two nestings and the 1322 subsequence exhaust the avoidance conditions. Multiplication by positive n preserves the exact binomial equality. The first preprint has the same row and formula.",
+  "source_digest": "a22c00a0a7e514b950311454f3f48c740f8e4aad03d31117db15fb1750ee3169",
+  "target_id": "proposition"
+}

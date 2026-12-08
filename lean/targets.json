@@ -24,6 +24,30 @@
           "value": "此恒等式确定了每个正整数规模的计数，也给出 OEIS A007297 的另一种组合解释。这里有 n 种标签的规避词，与圆周上 n + 1 个带标号顶点的连通非交叉图等势。"
         }
       },
+      "review": {
+        "boundary_cases": "The size-one case is [1,1] with summand choose(3,0) choose(0,0)=1. The empty word contributes 1 to the ordinary series at degree zero.",
+        "correspondence": {
+          "conclusion": "The number of these words equals the given binomial sum divided by n.",
+          "correspondence": "The Lean statement uses natural cardinalities and multiplies both sides by positive n. Every binomial argument agrees with the ordinary integral argument.",
+          "definitions": "The finite object class consists of lists permuting two copies of 1 through n and avoiding 1221, 2112 and 1322 as classical subsequences.",
+          "hypotheses": "The binomial formula ranges over every positive integer n and every summation index 0 ≤ k < n.",
+          "reviewer": "site-review-lppA4rA4vvfQlnQfZUc76bWkQVxQRZU4s33tHQlCCAY",
+          "scope": "The frozen target covers the complete singleton row {1322} with A007297. Section 4 Problem 1 asks separately for c_n(123).",
+          "source_statement": "arXiv:2412.00336v6 §4 Table 4 first row, HTML anchor S4.T4.2.2, using the definitions in §1."
+        },
+        "dependencies": "Frozen Mathlib dependencies use the recorded Lean 4.35.0 environment. Publication records the later upstream proof as prior credit.",
+        "domains": "Positive integer sizes, doubled finite words on labels 1 through n and strictly increasing subsequence positions.",
+        "evidence": {
+          "audit_sha256": "ce73bbe39431b81563baaa5cfa8a6c53f354a0315b4a2999956d042b9091a4de",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7d23dbc1308720d40ec27637e7776159f2f512a79edea50e3f24c5294e2821bf"
+        },
+        "nonvacuity": "For each n the sorted doubled word avoids all three patterns. Finiteness follows from permuting a fixed finite list.",
+        "preparer": "site-publication-7d524a577572f7d66d7185a8788f877746ca706e",
+        "reviewer": "site-review-lppA4rA4vvfQlnQfZUc76bWkQVxQRZU4s33tHQlCCAY",
+        "source_sha256": "a22c00a0a7e514b950311454f3f48c740f8e4aad03d31117db15fb1750ee3169",
+        "target_digest": "27ae1db10429a8cb16fc50cdc567efa190e5535b65209da14ce9490bead481e8"
+      },
       "source": {
         "authors": [
           "Sergi Elizalde",
@@ -35,7 +59,7 @@
         "revision": "7d524a577572f7d66d7185a8788f877746ca706e",
         "sha256": "a22c00a0a7e514b950311454f3f48c740f8e4aad03d31117db15fb1750ee3169"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "27ae1db10429a8cb16fc50cdc567efa190e5535b65209da14ce9490bead481e8"
     }
   }
