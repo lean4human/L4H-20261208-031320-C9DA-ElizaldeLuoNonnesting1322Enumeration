@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-031320-C9DA-ElizaldeLuoNonnesting1322Enumeration",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $c_n(\\{1322\\})$ count the nonnesting permutations of the doubled multiset $\\{1,1,2,2,\\ldots,n,n\\}$ that avoid $1322$. Prove that for every positive integer $n$,\n\n$$c_n(\\{1322\\})=\\frac{1}{n}\\sum_{k=0}^{n-1}\\binom{3n}{k}\\binom{2n-k-2}{n-1}.$$",
+          "title": "Elizalde–Luo’s Table 4 conjecture on nonnesting permutations avoiding 1322",
+          "value": "The identity determines the count at every positive size and gives a second interpretation of OEIS A007297. The nonnesting words on n labels counted here are equinumerous with connected noncrossing graphs on n + 1 labelled vertices on a circle."
+        },
+        "zh": {
+          "statement": "设 $c_n(\\{1322\\})$ 为多重集 $\\{1,1,2,2,\\ldots,n,n\\}$ 的规避 $1322$ 的非嵌套排列数。证明对每个正整数 $n$，\n\n$$c_n(\\{1322\\})=\\frac{1}{n}\\sum_{k=0}^{n-1}\\binom{3n}{k}\\binom{2n-k-2}{n-1}.$$",
+          "title": "Elizalde–Luo 表 4 中规避 1322 的非嵌套排列计数猜想",
+          "value": "此恒等式确定了每个正整数规模的计数，也给出 OEIS A007297 的另一种组合解释。这里有 n 种标签的规避词，与圆周上 n + 1 个带标号顶点的连通非交叉图等势。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sergi Elizalde",
+          "Amya Luo"
+        ],
+        "locator": "arXiv:2412.00336v6, §4, Table 4, first row (Λ = {1322}), HTML anchor S4.T4.2.2. The doubled multiset, pattern containment, nonnesting and cₙ(Λ) are defined in §1.",
+        "path": "README.md",
+        "prior_credit": "Sergi Elizalde and Amya Luo posed the enumeration conjecture in the 2024 preprint and report checking it through n = 8. OEIS A007297 records the existing enumeration of connected noncrossing graphs, with n + 1 vertices for the conjectured size-n count. The TrureTuring contributors supplied a proof for every positive n in PR #11639 (AlyciaBHZ, merged 2026-09-30). The cited theorem is NonnestingOneThreeTwoTwo.result at the fixed revision 16ce4fe3b8422b0542e46736327f4bcae9168545.",
+        "revision": "7d524a577572f7d66d7185a8788f877746ca706e",
+        "sha256": "a22c00a0a7e514b950311454f3f48c740f8e4aad03d31117db15fb1750ee3169"
+      },
+      "state": "preparing",
+      "target_digest": "27ae1db10429a8cb16fc50cdc567efa190e5535b65209da14ce9490bead481e8"
+    }
+  }
 }
